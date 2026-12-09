@@ -38,8 +38,17 @@
   diffs, inspect `--stat` first, then use `--unified=0` to locate changed
   lines. Read the full path-scoped patch when its context is needed; use
   `--quiet` only for change detection
-- Narrow `rg` by path and pattern, use `rg -l` for filenames, and use `rg -n`
-  with bounded `sed -n` ranges to inspect relevant code; reuse unchanged reads
+- Narrow search by path and pattern (`rg -l` for filenames, `rg -n` for
+  locations), then read only bounded line ranges (via file reader or `sed -n`)
+  around matches instead of full files; reuse unchanged reads
+- Never dump large CSV, JSON, log, database, or multi-section files verbatim
+  into context; query or summarize them with a short script or targeted search
+  first
+- Batch independent read-only inspections into parallel calls or a single
+  script to avoid re-sending a growing context across extra turns
+- When the environment supports read-only subagents, delegate broad multi-file
+  exploration to one (preferring a lighter model when selectable) so raw file
+  reads stay out of the main context and only a structured summary returns
 - Capture complete output from noisy tools without quiet flags; show a brief
   status on success and inspect the full log on failure
 
