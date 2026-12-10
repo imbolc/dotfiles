@@ -14,10 +14,10 @@ together with applicable repository instructions and document conventions.
 
 ## Select documents
 
-- `$docs-refine path/to/doc.md`: resolve the path relative to the invocation
+- When a document path is supplied: resolve the path relative to the invocation
   directory and review only that document
-- `$docs-refine`: review every Markdown document in the current repository,
-  starting at its root, including root files and nested directories
+- When no path is supplied: review every Markdown document in the current
+  repository, starting at its root, including root files and nested directories
 
 For repository scope, enumerate tracked and nonignored untracked files with
 `git ls-files --cached --others --exclude-standard -z` from the repository root.
