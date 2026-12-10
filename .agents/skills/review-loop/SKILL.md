@@ -7,52 +7,23 @@ description: Review in a loop. Manual invocation only.
 
 Possible targets:
 
-- `branch` (default, use if no target provided) =>
-  `Review changes of the current branch`
-- `repo` => `Review whole repo`
+- `branch` (default if no target is provided): review changes of the current
+  branch
+- `repo`: review the whole repository
 
-Any other target is used as the review instruction. Pass the expanded review
-instruction to the runner.
+Any other target is used directly as the review instruction.
 
-Reviewer models:
+Start the clean-review streak at `0` and repeat until it reaches `2`:
 
-```csv
-model,reasoning effort
-gpt-6.1-sol,high
-gpt-6.1-sol,xhigh
-gpt-6.1-sol,max
-```
+1. Spawn a fresh read-only subagent using the same model and reasoning effort
+   as the current session (when selectable). Pass the review instruction, tell
+   it to review by static inspection without running tests or checks, and ask
+   it to report only actionable issues. Wait for the result
+2. Evaluate each reported finding against the codebase
+3. If there are valid findings: address every valid finding, commit the fixes,
+   and reset the streak to `0`
+4. If the review is clear (no issues or only irrelevant/invalid findings):
+   increment the streak by `1`
 
-Delete `./var/review` if not absent. For each reviewer model run the
-loop:
-
-- Run an agent using the following command and wait for the result. It
-  could take quite a bit depending on the review size. Never read
-  `./var/review/stderr` during the review to save tokens, read it only on error
-  status. The review itself will be in `./var/review/stdout`.
-
-  Resolve `scripts/codex-reviewer` relative to this skill's directory. Run it
-  from the project directory.
-
-  ```sh
-  "<skill directory>/scripts/codex-reviewer" \
-      "<reviewer model>" "<reviewer reasoning effort>" "<review instruction>"
-  ```
-
-- Evaluate its review. For each valuable finding, assign a severity: high,
-  medium or low.
-- Address every valuable finding of the review and commit
-- Update the streak based on the highest-severity valuable finding:
-  - high: reset streak to 0
-  - medium: leave streak unchanged
-  - low or no valuable findings: increment streak
-- Write into `./var/review/result.csv` (don't commit it):
-  - timestamp
-  - model used (e.g. `sol-high`)
-  - number of valuable findings
-  - highest severity
-  - streak
-- Repeat until the streak reaches 3, then start the loop using the next reviewer
-  model
-
-After the loop is finished delete the `./var/review` folder
+Stop once the streak reaches `2` and summarize the iterations, fixes committed,
+and any rejected findings.
