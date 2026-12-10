@@ -6,7 +6,6 @@ description: >-
 
 # github-issue-implement <issue_id>
 
-- Use [tmux-rename-window](../tmux-rename-window/SKILL.md) with `impl<issue_id>`
 - Work on issue #<issue_id> in a separate Git worktree with a dedicated branch
 - Ask all questions you can identify that require my attention **before** you
   start making any changes. After that, proceed independently using reasonable
@@ -22,5 +21,3 @@ description: >-
 - When possible run benchmarks in parallel to save time
 - Once implementation and testing are complete, push the branch and open a PR
   against `main`. The PR must fully address and close the issue.
-- Use [tmux-rename-window](../tmux-rename-window/SKILL.md) with
-  `i<issue_id>p<pr_id>`

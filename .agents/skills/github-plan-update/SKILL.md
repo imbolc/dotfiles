@@ -10,7 +10,6 @@ description: "Update GitHub plan. Manual invocation only."
 - Use the supplied `issue_id` when provided; otherwise resolve the current issue
   from the conversation or the issue linked to the current branch's PR
 - Ask for the issue ID only if the target is missing or ambiguous
-- Use [tmux-rename-window](../tmux-rename-window/SKILL.md) with `plan<issue_id>`
 
 ## Goal
 
