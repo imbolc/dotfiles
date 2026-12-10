@@ -5,8 +5,8 @@
 
 ## Tool permissions
 
-- Default to sandbox execution (`use_default`). Decide permissions separately
-  for each command; never copy escalation settings from another tool call
+- Default to sandbox execution. Decide permissions separately for each command;
+  never copy escalation settings from another tool call
 - Before escalating, check the exact command against the current session's
   approved prefixes. Preserve matching prefixes; approval for one subcommand
   does not imply approval for another
