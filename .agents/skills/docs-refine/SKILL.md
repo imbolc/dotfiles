@@ -8,8 +8,8 @@ description: >-
 
 # docs-refine [document]
 
-Before every review, read and follow the
-[Technical writing rules in the global AGENTS.md](../../AGENTS.md#technical-writing),
+Before every review, follow the `Technical writing` section of the global
+`~/.agents/AGENTS.md` (read it if not already loaded in your instructions),
 together with applicable repository instructions and document conventions.
 
 ## Select documents

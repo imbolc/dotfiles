@@ -43,7 +43,7 @@ If everything looks good, say so and do not create `.review.md`.
 
 If issues are found, print the complete issue list in the final response and
 write the same Markdown issue list to `.review.md` at the repository root. Do
-not replace the terminal output with a summary or only a link to the file.
+not replace the response with a summary or only a link to the file.
 
 Invocation of the calling review skill authorizes creation of that single file;
 do not ask for confirmation. Do not modify any other repository file. If the

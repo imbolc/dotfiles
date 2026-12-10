@@ -28,8 +28,8 @@ to apply them. Keep general project documentation elsewhere.
   instruction file that can affect the target scope.
 - Account for inherited instructions before treating repeated text as redundant.
 - Preserve deliberate overrides, exceptions, and narrower local rules.
-- For non-Codex instruction formats, determine their actual discovery rules
-  instead of assuming they behave like `AGENTS.md`.
+- For instruction formats other than `AGENTS.md`, determine their actual
+  discovery rules instead of assuming they behave like `AGENTS.md`.
 
 ## Keep only behavior-changing information
 

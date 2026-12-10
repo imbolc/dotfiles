@@ -9,7 +9,9 @@ description: "Loop updating GitHub plan. Manual invocation only."
    the target is missing or ambiguous
 2. Start the clean-review streak at zero. Run
    [github-plan-update](../github-plan-update/SKILL.md) for `<issue_id>`
-   immediately, then every 5 minutes without overlapping runs
+   immediately, then every 5 minutes without overlapping runs. Use the host
+   agent's recurring scheduler or timer when available; otherwise wait between
+   cycles, or inform the user if persistent loops are not supported
 3. After each run, process each new reviewer report once, oldest first:
    - Integrated or rejected findings: reset the streak to zero
    - Explicitly no new findings: increment the streak
