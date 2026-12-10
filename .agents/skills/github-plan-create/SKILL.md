@@ -1,6 +1,7 @@
 ---
 name: github-plan-create
-description: "Create an implementation plan for a GitHub issue"
+description: >-
+  Create an implementation plan for a GitHub issue. Manual invocation only.
 ---
 
 # github-plan-create <issue_id>

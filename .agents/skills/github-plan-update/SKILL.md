@@ -1,6 +1,6 @@
 ---
 name: github-plan-update
-description: "Update GitHub plan"
+description: "Update GitHub plan. Manual invocation only."
 ---
 
 # github-plan-update [issue_id]

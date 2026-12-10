@@ -1,9 +1,8 @@
 ---
 name: address-review
-description:
-  Explicitly invoked workflow that validates and addresses findings in the
-  repository-root `.review.md`. Use only when the user manually invokes
-  `$address-review`; never select it implicitly.
+description: >-
+  Validate and address findings in the repository-root `.review.md`. Manual
+  invocation only.
 ---
 
 # Address Review

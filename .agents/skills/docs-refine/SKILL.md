@@ -3,7 +3,7 @@ name: docs-refine
 description: >-
   Refine Markdown documents using the global AGENTS.md writing rules.
   Accept a document path, or review all repository Markdown documents when no
-  path is supplied. Use only when the user explicitly invokes docs-refine.
+  path is supplied. Manual invocation only.
 ---
 
 # docs-refine [document]

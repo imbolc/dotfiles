@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Review in a loop
+description: Review in a loop. Manual invocation only.
 ---
 
 # review-loop [target]

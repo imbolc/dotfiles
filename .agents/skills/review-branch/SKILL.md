@@ -1,9 +1,8 @@
 ---
 name: review-branch
-description:
-  Explicitly invoked review of the current Git branch against the repository's
-  main branch that reports only actionable issues. Use only when the user
-  manually invokes `$review-branch`; never select it implicitly.
+description: >-
+  Review the current Git branch against the repository's main branch,
+  reporting only actionable issues. Manual invocation only.
 ---
 
 # Review Branch

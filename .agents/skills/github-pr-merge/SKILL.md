@@ -1,6 +1,6 @@
 ---
 name: github-pr-merge
-description: "Merge GitHub PR and delete worktree"
+description: "Merge GitHub PR and delete worktree. Manual invocation only."
 ---
 
 - Delete the plan file from the branch

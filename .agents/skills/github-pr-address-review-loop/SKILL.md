@@ -1,6 +1,6 @@
 ---
 name: github-pr-address-review-loop
-description: "Loop addressing GitHub PR reviews"
+description: "Loop addressing GitHub PR reviews. Manual invocation only."
 ---
 
 # github-pr-address-review-loop [pr_id]

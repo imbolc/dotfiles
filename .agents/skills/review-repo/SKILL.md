@@ -1,9 +1,8 @@
 ---
 name: review-repo
-description:
-  Explicitly invoked review of the whole current repository that reports only
-  actionable issues. Use only when the user manually invokes `$review-repo`;
-  never select it implicitly.
+description: >-
+  Review the whole current repository, reporting only actionable issues.
+  Manual invocation only.
 ---
 
 # Review Repository

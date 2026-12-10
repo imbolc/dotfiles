@@ -1,6 +1,6 @@
 ---
 name: github-pr-address-review
-description: "Address a GitHub PR review"
+description: "Address a GitHub PR review. Manual invocation only."
 ---
 
 # github-pr-address-review [pr_id]

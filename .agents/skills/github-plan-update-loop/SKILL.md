@@ -1,6 +1,6 @@
 ---
 name: github-plan-update-loop
-description: "Loop updating GitHub plan"
+description: "Loop updating GitHub plan. Manual invocation only."
 ---
 
 # github-plan-update-loop [issue_id]

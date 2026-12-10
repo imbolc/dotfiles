@@ -1,6 +1,7 @@
 ---
 name: github-issue-implement
-description: "Implement a GitHub issue in a worktree and open a PR"
+description: >-
+  Implement a GitHub issue in a worktree and open a PR. Manual invocation only.
 ---
 
 # github-issue-implement <issue_id>

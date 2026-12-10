@@ -1,9 +1,8 @@
 ---
 name: review-commit
-description:
-  Explicitly invoked review of one Git commit that reports only actionable
-  issues. Use only when the user manually invokes `$review-commit`; never
-  select it implicitly.
+description: >-
+  Review one Git commit, reporting only actionable issues. Manual invocation
+  only.
 ---
 
 # Review Commit
