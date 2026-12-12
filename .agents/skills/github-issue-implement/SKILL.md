@@ -18,6 +18,5 @@ description: >-
   checklist, using `[.]` for in progress items
 - Follow the plan to completion, committing each logical completed step and
   keeping the plan in sync
-- When possible run benchmarks in parallel to save time
 - Once implementation and testing are complete, push the branch and open a PR
   against `main`. The PR must fully address and close the issue.
