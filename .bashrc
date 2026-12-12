@@ -40,6 +40,11 @@ alias l='ls -CF'
 alias untar='tar -xvf'
 alias dysk="dysk -f '!mount=/boot'"
 
+# Claude Code rewrites ~/.claude/settings.json on its own, so hand-picked
+# settings live in a file it only reads (tracked in this repo). Values from
+# --settings take precedence over settings.json.
+alias claude='claude --settings ~/.claude/settings.dotfiles.json'
+
 # shellcheck source=/dev/null
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases

@@ -1,0 +1,34 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "disableClaudeAiConnectors": true,
+  "enableArtifact": false,
+  "skillOverrides": {
+    "claude-api": "off",
+    "address-review": "user-invocable-only",
+    "docs-refine": "user-invocable-only",
+    "git-issue-create": "user-invocable-only",
+    "git-issue-implement": "user-invocable-only",
+    "git-issue-read": "user-invocable-only",
+    "git-worktree-merge": "user-invocable-only",
+    "github-issue-implement": "user-invocable-only",
+    "github-plan-create": "user-invocable-only",
+    "github-plan-update": "user-invocable-only",
+    "github-plan-update-loop": "user-invocable-only",
+    "github-pr-address-review": "user-invocable-only",
+    "github-pr-address-review-loop": "user-invocable-only",
+    "github-pr-merge": "user-invocable-only",
+    "review-branch": "user-invocable-only",
+    "review-commit": "user-invocable-only",
+    "review-loop": "user-invocable-only",
+    "review-repo": "user-invocable-only"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "sh ~/.claude/statusline.sh"
+  },
+  "syncClaudeAiSkills": false,
+  "preferredNotifChannel": "terminal_bell"
+}
