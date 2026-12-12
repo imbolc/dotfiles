@@ -13,4 +13,4 @@ description: "Merge GitHub PR and delete worktree. Manual invocation only."
   ```
 
 - Delete the git worktree
-- Delete remote PR branch
+- Delete the local and remote PR branches
