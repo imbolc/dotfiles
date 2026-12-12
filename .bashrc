@@ -117,6 +117,9 @@ fi
 # Added by the Hunk installer (https://hunk.dev)
 export PATH='/home/imbolc/.hunk/bin':"$PATH"
 
-
 # Added by Antigravity CLI installer
 export PATH="/home/imbolc/.local/bin:$PATH"
+
+# Trying to disable agy missbell
+export AGY_CLI_OSC7501=off
+export AGY_CLI_OSC94=off

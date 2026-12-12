@@ -1,5 +1,8 @@
 # Repo instructions
 
+These instructions apply only to the dotfiles repo at `~`; ignore them in
+nested repos such as `~/proj/*`.
+
 This is a public repo, **never add and always alarm if you find any sensitive or
 private data in it**
 
