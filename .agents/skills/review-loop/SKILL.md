@@ -20,10 +20,11 @@ Start the clean-review streak at `0` and repeat until it reaches `2`:
    it to review by static inspection without running tests or checks, and ask
    it to report only actionable issues. Wait for the result
 2. Evaluate each reported finding against the codebase
-3. If there are valid findings: address every valid finding, commit the fixes,
-   and reset the streak to `0`
-4. If the review is clear (no issues or only irrelevant/invalid findings):
-   increment the streak by `1`
+3. If there are valid findings: address every valid finding and commit the
+   fixes
+4. If any fix changes behavior, reset the streak to `0`. Otherwise increment
+   it by `1`: a review is clean when it has no valid findings or its fixes
+   only touch style, naming or documentation
 
 Stop once the streak reaches `2` and summarize the iterations, fixes committed,
 and any rejected findings.
