@@ -1,6 +1,26 @@
 #!/usr/bin/env sh
 
 out=$(jq -sr '
+  def fmt_delta:
+    floor
+    | if . < 0 then 0 else . end
+    | if . >= 86400 then "\(. / 86400 | floor)d\(. % 86400 / 3600 | floor)h"
+      elif . >= 3600 then "\(. / 3600 | floor)h\(. % 3600 / 60 | floor)m"
+      else "\(. / 60 | floor)m" end;
+  def parse_iso:
+    (try (
+      capture("^(?<dt>[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})(?:\\.[0-9]+)?(?<tz>[Zz]|(?<s>[+-])(?<h>[0-9]{2}):(?<m>[0-9]{2}))$")
+      | ("\(.dt)Z" | fromdateiso8601)
+        - (if (.tz == "Z" or .tz == "z") then 0
+           else (if .s == "+" then 1 else -1 end) * ((.h | tonumber) * 3600 + (.m | tonumber) * 60) end)
+    ) catch null) // null;
+  def reset_delta:
+    (if (.reset_time | type) == "string" then
+       (.reset_time | parse_iso | if . != null and . > 946684800 then . - now else null end)
+     else null end)
+    // (if (.reset_in_seconds | type) == "number" and .reset_in_seconds > 0 then .reset_in_seconds else null end)
+    | if . != null then " (\(fmt_delta))" else "" end;
+
   (.[0] | if type == "object" then . else {} end) as $d
   | (($d.workspace | if type == "object" then (.project_dir // .current_dir) else null end) // $d.cwd // "") as $dir_raw
   | ($dir_raw | if type == "string" then gsub("[\r\n]"; "") else "" end) as $dir
@@ -14,7 +34,7 @@ out=$(jq -sr '
     ]
   | map(
       select((.[1] | type) == "object" and .[1].disabled != true and (.[1].remaining_fraction | type) == "number")
-      | "\(.[0]): \((.[1].remaining_fraction * 100) | floor)%"
+      | "\(.[0]): \((.[1].remaining_fraction * 100) | floor)%\(.[1] | reset_delta)"
     ) as $limits
   | (if ($limits | length) > 0 then "ctx: \($ctx)% | \($limits | join(" | "))" else "ctx: \($ctx)%" end) as $usage
   | [
