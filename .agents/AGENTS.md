@@ -2,33 +2,28 @@
 
 - When a request is a question, answer it. Don't assume it's an indirect action
   request. Ask whether to implement suggested changes before acting on them
+- Don't run more than a minute long measurements or experiments automatically
+  after a question, propose them first and ask for approval, note approximate
+  time they'd take
 
-## Tool permissions
+## Permission requests
 
-- Default to sandbox execution. Decide permissions separately for each command;
-  never copy escalation settings from another tool call
-- Before escalating, check the exact command against the current session's
-  approved prefixes. Preserve matching prefixes; approval for one subcommand
-  does not imply approval for another
-- When reusing an approved command prefix, keep the invocation directly
-  matchable. Avoid shell redirection, assignments or expansion that prevent
-  matching. Capture output through the tool and save logs separately inside
-  the sandbox. Try this simplified invocation before requesting new approval
-- Assume the user may be unavailable. If no approved prefix applies, try the
-  sandbox first. Request new approval only after an actual access restriction
-  and checking for a safe, in-scope, already-approved alternative. Prefer that
-  alternative even if its approach or output differs, such as an approved full
-  test suite instead of an unapproved targeted test
-- Follow `tmp-files-cleanup` for temporary-file cleanup; never request cleanup
-  permission or escalation
-- Before the first permission request, identify all foreseeable operations in
-  this task needing that permission. Batch those safe to run together, state
-  the full scope, and reuse the approval. For goal or unattended workflows, plan
-  before the loop for every iteration, model and completion step. Request more
-  permission only for unforeseen operations with no safe, in-scope, approved
-  alternative
+- Always assume an operator may be unavailable
+- Before requesting permission escalation, check if the goal could be achieved
+  other way without it
 
-## Tool output
+## Task boundary
+
+- Treat everything outside the current repository, except temporary files, as
+  read-only. This includes dependencies, forks and sibling checkouts
+- Don't plan or make changes there, or bump dependency pins to pull them in,
+  unless the user requests or approves that specific change. Small and
+  root-cause fixes are not exceptions
+- If a task needs a change in another project, first report the limitation and
+  repository-only alternatives, and ask for an operator permission to change
+  code outside the repo
+
+## Token waste
 
 - Prefer `-q` after `cargo test`, `cargo check`, `cargo clippy`, `git commit`,
   and `git push`; preserve exit codes and failure diagnostics
@@ -61,9 +56,9 @@
 ## Technical writing
 
 Apply these defaults when writing or revising developer-facing technical text,
-including answers to technical questions in chat, documentation, explanations,
-code comments, design notes, pull request descriptions, reviews, commit
-messages, runbooks, and instructions. Don't use it for `AGENTS.md` and skills.
+documentation, explanations, code comments, design notes, pull request
+descriptions, reviews, commit messages, runbooks, and instructions. Don't use it
+for `AGENTS.md` and skills.
 
 Optimize in this order:
 
@@ -198,4 +193,5 @@ When not to be lazy:
 
 ## Git
 
+- Don't create a new branch for a task unless explicitly asked for
 - After editing, suggest a commit message and ask whether to commit
