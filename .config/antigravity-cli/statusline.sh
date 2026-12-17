@@ -22,8 +22,8 @@ out=$(jq -sr '
     | if . != null then " (\(fmt_delta))" else "" end;
 
   (.[0] | if type == "object" then . else {} end) as $d
-  | (($d.workspace | if type == "object" then (.project_dir // .current_dir) else null end) // $d.cwd // "") as $dir_raw
-  | ($dir_raw | if type == "string" then gsub("[\r\n]"; "") else "" end) as $dir
+  | ([$d.workspace.current_dir?, $d.cwd, $d.workspace.project_dir?] | map(select(type == "string" and length > 0)) | first // "") as $dir_raw
+  | ($dir_raw | gsub("[\r\n]"; "") | sub("^file://"; "")) as $dir
   | ($d.model | if type == "object" then (.display_name // .id // "") else "" end) as $model
   | ($d.cycle_mode | if type == "string" and length > 0 then . else "default" end) as $mode
   | ($d.context_window | if type == "object" and (.used_percentage | type) == "number" then (.used_percentage | floor) else 0 end) as $ctx
@@ -55,13 +55,28 @@ rest=${out#*"$nl"}
 
 proj=""
 if [ -n "$dir" ]; then
-    root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)
+    root=""
+    main=""
+    if git_out=$(git -C "$dir" rev-parse --path-format=absolute --show-toplevel --git-common-dir 2>/dev/null); then
+        root=${git_out%%"$nl"*}
+        common=${git_out#*"$nl"}
+        case $common in
+            */.git) main=${common%/.git} ;;
+        esac
+    fi
     target=${root:-$dir}
     while [ "${target%/}" != "$target" ] && [ "$target" != "/" ]; do
         target=${target%/}
     done
-    proj=${target##*/}
-    [ -z "$proj" ] && proj="/"
+    if [ -n "$main" ]; then
+        case $target in
+            "$main"/*) proj="${main##*/}/${target#"$main/"}" ;;
+        esac
+    fi
+    if [ -z "$proj" ]; then
+        proj=${target##*/}
+        [ -z "$proj" ] && proj="/"
+    fi
 fi
 
 if [ -n "$proj" ]; then
