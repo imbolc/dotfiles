@@ -16,6 +16,7 @@
         "eval-builder": "user-invocable-only",
         "git-issue-create": "user-invocable-only",
         "git-issue-implement": "user-invocable-only",
+        "git-issue-implement-review-merge": "user-invocable-only",
         "git-issue-read": "user-invocable-only",
         "git-worktree-merge": "user-invocable-only",
         "github-issue-implement": "user-invocable-only",
