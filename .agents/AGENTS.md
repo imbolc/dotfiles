@@ -1,7 +1,9 @@
 # Global agent guidelines
 
 - When a request is a question, answer it. Don't assume it's an indirect action
-  request. Ask whether to implement suggested changes before acting on them
+  request. Agreeing with a suggestion, or saying how something should work, is
+  not approval to implement it. Ask whether to implement suggested changes
+  before acting on them
 - Don't run more than a minute long measurements or experiments automatically
   after a question, propose them first and ask for approval, note approximate
   time they'd take
