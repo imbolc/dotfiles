@@ -37,6 +37,8 @@ EOF
     log=$logs/$id
     prompt="Read the issue $issue and its conversation. Post your review into the issue thread. This is round $round: build on earlier reviews instead of repeating them.
 
+Only read and comment. Don't do any of the work the issue describes: no experiments, simulations or measurements, not even quick ones. If a point can't be settled without one, say what to measure and leave it to whoever implements the issue.
+
 Start your review with this line:
 $label"
 
