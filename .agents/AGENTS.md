@@ -12,6 +12,9 @@
 - Always assume an operator may be unavailable
 - Before requesting permission escalation, check if the goal could be achieved
   other way without it
+- When escalation may need multiple runs, put the work in one reusable helper
+  script, ask once, and reuse that exact command instead of prompting on new
+  inline commands or filenames
 
 ## Task boundary
 
