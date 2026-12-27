@@ -1,7 +1,8 @@
 #!/usr/bin/env sh
 
-# Let several models review an issue at the same time. Each of them posts its own
-# review into the issue thread. Run it in the repository of the issue.
+# Let several models review an issue at the same time, in one or more rounds. Each
+# of them posts its own review into the issue thread. Run it in the repository of
+# the issue.
 
 set -eu
 
@@ -32,11 +33,12 @@ review() {
 $1
 EOF
     id=${provider}_${model}_$effort
+    label="[$id, round $round]"
     log=$logs/$id
     prompt="Read the issue $issue and its conversation. Post your review into the issue thread. This is round $round: build on earlier reviews instead of repeating them.
 
 Start your review with this line:
-[$id, round $round]"
+$label"
 
     case $provider in
     # Saved rules and approvals could let commands out of the sandbox.
@@ -47,18 +49,19 @@ Start your review with this line:
     esac
 
     if answer=$("$@" "$prompt" </dev/null 2>"$log") && [ -n "$answer" ]; then
-        printf '[%s] %s\n' "$id" "$answer"
+        printf '%s %s\n' "$label" "$answer"
     else
         printf '%s\n' "$answer" >>"$log"
-        printf '[%s] failed:\n%s\n' "$id" "$(tail -n 10 "$log")" >&2
+        printf '\033[31m%s failed:\n%s\033[0m\n' "$label" "$(tail -n 10 "$log")" >&2
+        : >"$logs/failed"
     fi
 }
 
 if [ "$#" -ne 2 ] || ! [ "$1" -gt 0 ] 2>/dev/null; then
-    printf 'Usage: %s <round> <issue-id-or-url>\n' "$0" >&2
+    printf 'Usage: %s <rounds> <issue-id-or-url>\n' "$0" >&2
     exit 2
 fi
-round=$1
+rounds=$1
 issue=$2
 
 logs=$(mktemp -d)
@@ -66,8 +69,16 @@ trap 'rm -rf "$logs"' EXIT
 # Background jobs ignore Ctrl+C, so stop the models explicitly.
 trap 'trap "" TERM; kill 0; exit 130' INT
 
-for reviewer in $reviewers; do
-    review "$reviewer" &
+round=1
+while [ "$round" -le "$rounds" ]; do
+    for reviewer in $reviewers; do
+        review "$reviewer" &
+    done
+    wait
+    if [ -e "$logs/failed" ]; then
+        printf '\033[31mStopped after round %s of %s\033[0m\n\a' "$round" "$rounds" >&2
+        exit 1
+    fi
+    round=$((round + 1))
 done
-wait
 printf '\a'
