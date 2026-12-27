@@ -1,0 +1,16 @@
+{
+  "no-chained-unsandboxed": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c 'import json, sys\ndef check(c):\n    sq = dq = esc = False\n    for i, ch in enumerate(c):\n        if esc:\n            esc = False; continue\n        if ch == chr(92) and not sq:\n            esc = True; continue\n        if ch == chr(39) and not dq:\n            sq = not sq; continue\n        if ch == chr(34) and not sq:\n            dq = not dq; continue\n        if not sq:\n            if ch == chr(96): return \"backtick\"\n            if ch == \"$\" and i + 1 < len(c) and c[i + 1] == \"(\": return \"$()\"\n        if not sq and not dq:\n            if ch == chr(10): return \"newline\"\n            if ch == \";\": return \";\"\n            if ch == \"&\":\n                if i + 1 < len(c) and c[i + 1] == \"&\": return \"&&\"\n                if (c[i - 1] if i else \"\") not in \"><\": return \"&\"\n            if ch == \"|\": return \"||\" if i + 1 < len(c) and c[i + 1] == \"|\" else \"|\"\n    return None\ntry:\n    d = json.load(sys.stdin)\nexcept Exception:\n    print(json.dumps({\"decision\": \"ask\"})); raise SystemExit(0)\na = (d.get(\"toolCall\") or {}).get(\"args\") or {}\nif not (a.get(\"BypassSandbox\") or a.get(\"bypassSandbox\")):\n    print(json.dumps({\"decision\": \"allow\"})); raise SystemExit(0)\nop = check(str(a.get(\"CommandLine\") or a.get(\"commandLine\") or \"\"))\nif op:\n    print(json.dumps({\"decision\": \"deny\", \"reason\": f\"Blocked unsandboxed run_command containing {op}. Run only the single command needing BypassSandbox=true by itself so prefix auto-approval matches; run prep/checks/cleanup separately inside the sandbox.\"}))\nelse:\n    print(json.dumps({\"decision\": \"ask\"}))\n'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
