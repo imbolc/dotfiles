@@ -53,8 +53,12 @@ $label"
     else
         printf '%s\n' "$answer" >>"$log"
         printf '\033[31m%s failed:\n%s\033[0m\n' "$label" "$(tail -n 10 "$log")" >&2
-        : >"$logs/failed"
+        : >"$logs/.failed"
     fi
+
+    rm "$log"
+    left=$(ls -m "$logs")
+    [ -z "$left" ] || printf 'Still working: %s\n' "$left"
 }
 
 if [ "$#" -ne 2 ] || ! [ "$1" -gt 0 ] 2>/dev/null; then
@@ -71,11 +75,13 @@ trap 'trap "" TERM; kill 0; exit 130' INT
 
 round=1
 while [ "$round" -le "$rounds" ]; do
+    # The log of a model exists as long as the model works.
+    echo "$reviewers" | tr , _ | (cd "$logs" && xargs touch)
     for reviewer in $reviewers; do
         review "$reviewer" &
     done
     wait
-    if [ -e "$logs/failed" ]; then
+    if [ -e "$logs/.failed" ]; then
         printf '\033[31mStopped after round %s of %s\033[0m\n\a' "$round" "$rounds" >&2
         exit 1
     fi
