@@ -1,0 +1,73 @@
+#!/usr/bin/env sh
+
+# Let several models review an issue at the same time. Each of them posts its own
+# review into the issue thread. Run it in the repository of the issue.
+
+set -eu
+
+# provider,model,effort
+reviewers='
+codex,gpt-6.3-astra,max
+codex,gpt-6.2-sol,max
+claude,fable-5-2,max
+claude,opus-5-6,max
+agy,gemini-4-carbon,high
+agy,gemini-4-neon,xhigh
+agy,gemini-helium,xhigh
+'
+
+# For tools without a read-only sandbox of their own. They can write only to their
+# session folders, a private /tmp and the comments of issues stored in Git.
+read_only() {
+    git=$(git rev-parse --path-format=absolute --git-common-dir)
+    bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp \
+        --unshare-pid --die-with-parent \
+        --bind-try ~/.claude ~/.claude --bind-try ~/.gemini ~/.gemini \
+        --bind-try "$git/objects" "$git/objects" \
+        --bind-try "$git/refs/issues" "$git/refs/issues" "$@"
+}
+
+review() {
+    IFS=, read -r provider model effort <<EOF
+$1
+EOF
+    id=${provider}_${model}_$effort
+    log=$logs/$id
+    prompt="Read the issue $issue and its conversation. Post your review into the issue thread. This is round $round: build on earlier reviews instead of repeating them.
+
+Start your review with this line:
+[$id, round $round]"
+
+    case $provider in
+    # Saved rules and approvals could let commands out of the sandbox.
+    codex) set -- codex exec --sandbox read-only --ignore-rules -c 'approval_policy="never"' --model "$model" --effort "$effort" ;;
+    # An exported CLAUDE_CODE_EFFORT_LEVEL would override --effort.
+    claude) set -- read_only env "CLAUDE_CODE_EFFORT_LEVEL=$effort" claude --print --permission-mode auto --model "claude-$model" ;;
+    agy) set -- read_only agy --mode auto --model "$model" --effort "$effort" --print ;;
+    esac
+
+    if answer=$("$@" "$prompt" </dev/null 2>"$log") && [ -n "$answer" ]; then
+        printf '[%s] %s\n' "$id" "$answer"
+    else
+        printf '%s\n' "$answer" >>"$log"
+        printf '[%s] failed:\n%s\n' "$id" "$(tail -n 10 "$log")" >&2
+    fi
+}
+
+if [ "$#" -ne 2 ] || ! [ "$1" -gt 0 ] 2>/dev/null; then
+    printf 'Usage: %s <round> <issue-id-or-url>\n' "$0" >&2
+    exit 2
+fi
+round=$1
+issue=$2
+
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+# Background jobs ignore Ctrl+C, so stop the models explicitly.
+trap 'trap "" TERM; kill 0; exit 130' INT
+
+for reviewer in $reviewers; do
+    review "$reviewer" &
+done
+wait
+printf '\a'
