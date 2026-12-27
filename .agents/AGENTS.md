@@ -49,14 +49,6 @@
 - Capture complete output from noisy tools without quiet flags; show a brief
   status on success and inspect the full log on failure
 
-## External data
-
-- Separate remote acquisition from local processing. If a remote response may
-  be searched, parsed, or inspected more than once, save it to a task-specific
-  temporary file on the first request and reuse that file. Re-fetch only when
-  freshness is required, the response varies by request, the source streams
-  data, or storing it would expose sensitive data.
-
 ## Technical writing
 
 Apply these defaults when writing or revising developer-facing technical text,
