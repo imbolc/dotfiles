@@ -7,6 +7,17 @@
   after a question, propose them first and ask for approval, note approximate
   time they'd take
 
+## Replies
+
+- Answer directly first (`Yes`, `No`, a choice, or a verdict) and stop unless a
+  risk, blocker, or assumption could change the decision
+- State every real risk, blocker, or caveat briefly (one short bullet each);
+  never drop a decision-changing caveat for brevity
+- Omit file paths, line numbers, symbol names, and codepath walkthroughs unless
+  asked where something is or how code works, or when a path is needed to act
+- Omit praise, what already works, and narration of what you checked
+- Do not add filler closings such as "let me know if you want details"
+
 ## Permission requests
 
 - Always assume an operator may be unavailable
@@ -51,10 +62,10 @@
 
 ## Technical writing
 
-Apply these defaults when writing or revising developer-facing technical text,
-documentation, explanations, code comments, design notes, pull request
-descriptions, reviews, commit messages, runbooks, and instructions. Don't use it
-for `AGENTS.md` and skills.
+Apply these defaults when writing or revising written artifacts: documentation,
+code comments, design notes, pull request descriptions, reviews, commit
+messages, runbooks, and instructions. Don't use it for chat replies,
+`AGENTS.md`, or skills.
 
 Optimize in this order:
 
