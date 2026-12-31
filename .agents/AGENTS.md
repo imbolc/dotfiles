@@ -11,8 +11,10 @@
 
 - Answer directly first (`Yes`, `No`, a choice, or a verdict) and stop unless a
   risk, blocker, or assumption could change the decision
-- State every real risk, blocker, or caveat briefly (one short bullet each);
-  never drop a decision-changing caveat for brevity
+- State every real risk, blocker, or caveat **that requires an user attention**
+  briefly (one short bullet each); never drop a decision-changing caveat for
+  brevity;
+- Don't write a single character that doesn't need the user's attention
 - Omit file paths, line numbers, symbol names, and codepath walkthroughs unless
   asked where something is or how code works, or when a path is needed to act
 - Omit praise, what already works, and narration of what you checked
