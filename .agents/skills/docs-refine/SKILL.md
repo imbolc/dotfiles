@@ -1,16 +1,16 @@
 ---
 name: docs-refine
 description: >-
-  Refine Markdown documents using the global AGENTS.md writing rules.
+  Refine Markdown documents using the technical-writing skill rules.
   Accept a document path, or review all repository Markdown documents when no
   path is supplied. Manual invocation only.
 ---
 
 # docs-refine [document]
 
-Before every review, follow the `Technical writing` section of the global
-`~/.agents/AGENTS.md` (read it if not already loaded in your instructions),
-together with applicable repository instructions and document conventions.
+Before every review, read and follow the `technical-writing` skill
+(`~/.agents/skills/technical-writing/SKILL.md`), together with applicable
+repository instructions and document conventions.
 
 ## Select documents
 
